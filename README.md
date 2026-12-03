@@ -1,6 +1,6 @@
 # malagasy-address-laravel
 
-A Laravel validation rule and Blade directive for the codes of the regions, districts, communes and fokontany of
+A Laravel validation rule, Blade directive and Eloquent cast for the codes of the regions, districts, communes and fokontany of
 Madagascar, on top of [mdgascar/malagasy-address](https://github.com/mdgascar/malagasy-address-php).
 Laravel 12 and 13, PHP 8.3+.
 
@@ -34,6 +34,16 @@ nothing for `null`:
 
 ```blade
 @mgPlace($user->commune) {{-- Ankadinandriana, Antananarivo Avaradrano, Analamanga --}}
+```
+
+The `AsPlace` cast stores a place as its code and reads it back as a `Place` with its parents. An
+unknown code throws before it reaches the database, so validate input with `mg_place` first:
+
+```php
+protected function casts(): array
+{
+    return ['commune' => AsPlace::class];
+}
 ```
 
 Messages come in English and French. Publish them with
