@@ -4,6 +4,8 @@ A Laravel validation rule for the codes of the regions, districts, communes and 
 Madagascar, on top of [mdgascar/malagasy-address](https://github.com/mdgascar/malagasy-address-php).
 Laravel 12 and 13, PHP 8.3+.
 
+**Docs:** [mdgascar.github.io/malagasy-docs/docs/places](https://mdgascar.github.io/malagasy-docs/docs/places/).
+
 ```sh
 composer require mdgascar/malagasy-address-laravel
 ```
