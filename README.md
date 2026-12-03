@@ -34,7 +34,7 @@ The code is MIT. The place data comes from the OCHA COD-AB for Madagascar (CC BY
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## License
 
