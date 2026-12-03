@@ -1,0 +1,75 @@
+{
+    "name": "mdgascar/malagasy-address-laravel",
+    "description": "Laravel validation rule for the codes of the regions, districts, communes and fokontany of Madagascar.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "madagascar",
+        "malagasy",
+        "places",
+        "validation"
+    ],
+    "homepage": "https://github.com/mdgascar/malagasy-address-laravel",
+    "support": {
+        "issues": "https://github.com/mdgascar/malagasy-address-laravel/issues",
+        "source": "https://github.com/mdgascar/malagasy-address-laravel",
+        "security": "https://github.com/mdgascar/malagasy-address-laravel/security/policy"
+    },
+    "require": {
+        "php": ">=8.3",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/validation": "^12.0 || ^13.0",
+        "mdgascar/malagasy-address": "^0.1"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4",
+        "povils/phpmnd": "^3.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mdgascar\\MalagasyAddress\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mdgascar\\MalagasyAddress\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Mdgascar\\MalagasyAddress\\Laravel\\MalagasyAddressServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts": {
+        "test": [
+            "@putenv XDEBUG_MODE=coverage",
+            "phpunit --coverage-text=build/coverage.txt --coverage-clover=build/clover.xml",
+            "php tools/coverage/check.php build/clover.xml"
+        ],
+        "cs": "php-cs-fixer check --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "stan": "phpstan analyse --no-progress",
+        "mnd": "phpmnd src tests lang tools --extensions=all --ignore-numbers=0,1,-1 --include-numeric-string",
+        "lint": [
+            "@composer validate --strict",
+            "@cs",
+            "@stan",
+            "@mnd",
+            "@style-check"
+        ],
+        "style-check": "php tools/style-check/check.php"
+    }
+}
