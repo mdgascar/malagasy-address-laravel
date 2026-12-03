@@ -14,6 +14,7 @@
     "support": {
         "issues": "https://github.com/mdgascar/malagasy-address-laravel/issues",
         "source": "https://github.com/mdgascar/malagasy-address-laravel",
+        "docs": "https://mdgascar.github.io/malagasy-docs/docs/places/",
         "security": "https://github.com/mdgascar/malagasy-address-laravel/security/policy"
     },
     "require": {
