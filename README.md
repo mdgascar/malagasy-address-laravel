@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/mdgascar/.github/main/profile/assets/mark.png" alt="md.gascar" width="72"></p>
+
 # malagasy-address-laravel
 
 A Laravel validation rule, Blade directive and Eloquent cast for the codes of the regions, districts, communes and fokontany of
