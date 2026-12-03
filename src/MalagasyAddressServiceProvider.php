@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mdgascar\MalagasyAddress\Laravel;
 
 use Illuminate\Contracts\Validation\Factory as ValidationFactory;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Validator;
 use Mdgascar\MalagasyAddress\Laravel\Rules\MalagasyPlace;
@@ -19,11 +20,27 @@ final class MalagasyAddressServiceProvider extends ServiceProvider
 
     private const string LANG_DIR = __DIR__ . '/../lang';
 
+    /** Blade directive name => BladeDirectives method. */
+    private const array DIRECTIVES = ['mgPlace' => 'place'];
+
+    public function register(): void
+    {
+        $this->app->singleton(BladeDirectives::class);
+    }
+
     public function boot(): void
     {
         $this->publishes([self::LANG_DIR => $this->app->langPath('vendor/' . ValidationMessages::NAMESPACE)], self::LANG_TAG);
         $this->loadTranslationsFrom(self::LANG_DIR, ValidationMessages::NAMESPACE);
         $this->callAfterResolving(ValidationFactory::class, $this->registerRules(...));
+        foreach (self::DIRECTIVES as $directive => $method) {
+            Blade::directive($directive, static fn(string $expression): string => self::echo($method, $expression));
+        }
+    }
+
+    private static function echo(string $method, string $expression): string
+    {
+        return \sprintf('<?php echo e(app(\\%s::class)->%s(%s)); ?>', BladeDirectives::class, $method, $expression);
     }
 
     /**

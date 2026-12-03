@@ -1,6 +1,6 @@
 # malagasy-address-laravel
 
-A Laravel validation rule for the codes of the regions, districts, communes and fokontany of
+A Laravel validation rule and Blade directive for the codes of the regions, districts, communes and fokontany of
 Madagascar, on top of [mdgascar/malagasy-address](https://github.com/mdgascar/malagasy-address-php).
 Laravel 12 and 13, PHP 8.3+.
 
@@ -24,7 +24,17 @@ $request->validate([
 ```
 
 `mg_place` accepts any level; add `:region`, `:district`, `:commune` or `:fokontany` to accept one.
-The rule checks that the code exists in the list of divisions.
+Add a code after it to accept only the places below that code: `mg_place:commune,MG11102` takes the
+communes of one district, `mg_place:,MG11102` any level below it. The rule object takes the same:
+`new MalagasyPlace(PlaceLevel::Commune, 'MG11102')`. The rule checks that the code exists in the list
+of divisions.
+
+The `@mgPlace` directive prints a place with its parents; it takes a code or a `Place`, and prints
+nothing for `null`:
+
+```blade
+@mgPlace($user->commune) {{-- Ankadinandriana, Antananarivo Avaradrano, Analamanga --}}
+```
 
 Messages come in English and French. Publish them with
 `php artisan vendor:publish --tag=malagasy-address-lang` to change the wording.

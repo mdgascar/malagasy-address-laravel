@@ -1,6 +1,6 @@
 {
     "name": "mdgascar/malagasy-address-laravel",
-    "description": "Laravel validation rule for the codes of the regions, districts, communes and fokontany of Madagascar.",
+    "description": "Laravel validation rule and Blade directive for the codes of the regions, districts, communes and fokontany of Madagascar.",
     "type": "library",
     "license": "MIT",
     "keywords": [
