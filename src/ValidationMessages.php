@@ -13,15 +13,19 @@ final class ValidationMessages
     public const string NAMESPACE = 'malagasy-address';
 
     private const string APP_KEY_PREFIX = 'validation.';
+    private const string WITHIN_SUFFIX = '_within';
 
     /**
      * The message of a rule with its parameters: `mg_place:commune` has its own,
-     * `mg_place_commune`.
+     * `mg_place_commune`, and one with a place to be inside has `mg_place_within`.
      *
      * @param array<mixed> $parameters
      */
     public static function messageName(string $rule, array $parameters): string
     {
+        if (isset($parameters[1])) {
+            return $rule . self::WITHIN_SUFFIX;
+        }
         $parameter = $parameters[0] ?? null;
 
         return \is_string($parameter) && $parameter !== '' ? $rule . '_' . $parameter : $rule;

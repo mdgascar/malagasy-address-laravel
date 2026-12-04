@@ -18,6 +18,12 @@ final class MalagasyPlaceTest extends TestCase
     private const string REGION_CODE = 'MG11';
     private const string COMMUNE_CODE = 'MG11102430';
     private const string UNKNOWN_PLACE_CODE = 'MG99';
+    private const string DISTRICT_CODE = 'MG11102';
+    private const string OTHER_DISTRICT_CODE = 'MG11103';
+    private const string WITHIN_COMMUNE_RULE = MalagasyPlace::NAME . ':commune,' . self::DISTRICT_CODE;
+    private const string WITHIN_ANY_LEVEL_RULE = MalagasyPlace::NAME . ':,' . self::DISTRICT_CODE;
+    private const string WITHIN_MESSAGE_EN = 'The field field must be a valid code of a Malagasy place inside the chosen area.';
+    private const string WITHIN_MESSAGE_FR = 'Le champ field doit être un code de lieu malgache valide dans la zone choisie.';
     private const string COMMUNE_RULE = MalagasyPlace::NAME . ':commune';
     private const string PLACE_MESSAGE_EN = 'The field field must be a valid code of a Malagasy place.';
     private const string COMMUNE_MESSAGE_EN = 'The field field must be a valid code of a Malagasy commune.';
@@ -38,6 +44,18 @@ final class MalagasyPlaceTest extends TestCase
             yield "commune {$form}, a commune" => [$rule, self::COMMUNE_CODE, true];
             yield "commune {$form}, a region" => [$rule, self::REGION_CODE, false];
         }
+        $withinForms = [
+            'string rule' => self::WITHIN_COMMUNE_RULE,
+            'rule object' => new MalagasyPlace(PlaceLevel::Commune, self::DISTRICT_CODE),
+            'other district' => new MalagasyPlace(PlaceLevel::Commune, self::OTHER_DISTRICT_CODE),
+        ];
+        foreach ($withinForms as $form => $rule) {
+            yield "within {$form}, its commune" => [$rule, self::COMMUNE_CODE, $form !== 'other district'];
+            yield "within {$form}, the district itself" => [$rule, self::DISTRICT_CODE, false];
+            yield "within {$form}, a region" => [$rule, self::REGION_CODE, false];
+        }
+        yield 'within any level string rule, its commune' => [self::WITHIN_ANY_LEVEL_RULE, self::COMMUNE_CODE, true];
+        yield 'within any level string rule, the district itself' => [self::WITHIN_ANY_LEVEL_RULE, self::DISTRICT_CODE, false];
     }
 
     /**
@@ -49,6 +67,9 @@ final class MalagasyPlaceTest extends TestCase
         yield 'place rule object, en' => [new MalagasyPlace(), 'en', self::PLACE_MESSAGE_EN];
         yield 'commune string rule, en' => [self::COMMUNE_RULE, 'en', self::COMMUNE_MESSAGE_EN];
         yield 'commune rule object, en' => [new MalagasyPlace(PlaceLevel::Commune), 'en', self::COMMUNE_MESSAGE_EN];
+        yield 'within string rule, en' => [self::WITHIN_COMMUNE_RULE, 'en', self::WITHIN_MESSAGE_EN];
+        yield 'within rule object, en' => [new MalagasyPlace(null, self::DISTRICT_CODE), 'en', self::WITHIN_MESSAGE_EN];
+        yield 'within rule object, fr' => [new MalagasyPlace(PlaceLevel::Commune, self::DISTRICT_CODE), 'fr', self::WITHIN_MESSAGE_FR];
         yield 'commune string rule, fr' => [self::COMMUNE_RULE, 'fr', self::COMMUNE_MESSAGE_FR];
     }
 
