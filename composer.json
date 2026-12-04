@@ -1,6 +1,6 @@
 {
     "name": "mdgascar/malagasy-address-laravel",
-    "description": "Laravel validation rule for the codes of the regions, districts, communes and fokontany of Madagascar.",
+    "description": "Laravel validation rule, Blade directive and Eloquent cast for the codes of the regions, districts, communes and fokontany of Madagascar.",
     "type": "library",
     "license": "MIT",
     "keywords": [
@@ -14,11 +14,13 @@
     "support": {
         "issues": "https://github.com/mdgascar/malagasy-address-laravel/issues",
         "source": "https://github.com/mdgascar/malagasy-address-laravel",
+        "docs": "https://mdgascar.github.io/malagasy-docs/docs/places/",
         "security": "https://github.com/mdgascar/malagasy-address-laravel/security/policy"
     },
     "require": {
         "php": ">=8.3",
         "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
         "illuminate/support": "^12.0 || ^13.0",
         "illuminate/validation": "^12.0 || ^13.0",
         "mdgascar/malagasy-address": "^0.1"
